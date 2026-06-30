@@ -1,45 +1,114 @@
-import { createContext, useContext, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+// import React, { createContext, useState, useContext, useEffect } from 'react';
+// import { toast } from 'react-hot-toast';
+// import api from '../api/api';
 
-const AuthContext = createContext();
+// const AuthContext = createContext({});
+// export const useAuth = () => useContext(AuthContext);
 
-export const AuthProvider = ({ children }) => {
-  const navigate = useNavigate();
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem("token"));
+// export const AuthProvider = ({ children }) => {
+//   const getStoredUser = () => {
+//     try {
+//       const user = localStorage.getItem("user");
+//       return user && user !== "undefined" ? JSON.parse(user) : null;
+//     } catch {
+//       return null;
+//     }
+//   };
 
-  useEffect(() => {
-    const storedToken = localStorage.getItem("token");
-    const storedRole = localStorage.getItem("role");
-    const storedName = localStorage.getItem("name");
-    if (storedToken && storedRole && storedName) {
-      setToken(storedToken);
-      setUser({ name: storedName, role: storedRole });
-    }
-  }, []);
+//   const [user, setUser] = useState(getStoredUser());
+//   const [token, setToken] = useState(localStorage.getItem('token'));
+//   const [loading, setLoading] = useState(true);
 
-  const login = ({ token, role, name }) => {
-    localStorage.setItem("token", token);
-    localStorage.setItem("role", role);
-    localStorage.setItem("name", name);
-    setToken(token);
-    setUser({ name, role });
-   if (res.data.role === "admin") {
-  navigate("/admin/dashboard");
-} else {
-  navigate("/dashboard");
-}
+//  const fetchUser = async () => {
+//   try {
+//     const token = localStorage.getItem("token");
 
-  };
+//     if (!token) {
+//       setLoading(false);
+//       return;
+//     }
 
-  const logout = () => {
-    localStorage.clear();
-    setToken(null);
-    setUser(null);
-    navigate("/login");
-  };
+//     const res = await api.get("/auth/me");
 
-  return <AuthContext.Provider value={{ user, token, login, logout }}>{children}</AuthContext.Provider>;
-};
+//     const userData = res.data?.user;
 
-export const useAuth = () => useContext(AuthContext);
+//     if (!userData) throw new Error("No user data");
+
+//     setUser(userData);
+//     localStorage.setItem("user", JSON.stringify(userData));
+
+//   } catch (error) {
+//     console.error("Fetch user failed:", error);
+//     logout();
+//   } finally {
+//     setLoading(false);
+//   }
+// };
+
+//   useEffect(() => {
+//     if (token) {
+//       fetchUser();
+//     } else {
+//       setLoading(false);
+//     }
+//   }, [token]);
+
+//   const login = async (email, password) => {
+//   try {
+//     const res = await api.post("/auth/login", { email, password });
+//     const data = res.data;
+
+//     if (!data?.token || !data?.user) {
+//       throw new Error("Invalid login response");
+//     }
+
+//     const cleanToken = data.token.replace(/['"]/g, "");
+
+//     localStorage.setItem("token", cleanToken);
+//     localStorage.setItem("user", JSON.stringify(data.user));
+
+//     setToken(cleanToken);
+//     setUser(data.user);
+
+//     return data.user;
+
+//   } catch (error) {
+//     console.error("Login error:", error);
+//     throw new Error(error.response?.data?.message || "Login failed");
+//   }
+// };
+
+//   const register = async (userData) => {
+//     try {
+//       const res = await api.post('/auth/register', userData);
+//       toast.success(res.data.message || 'Registration successful!');
+//       return res.data;
+//     } catch (error) {
+//       toast.error(error.response?.data?.message || 'Registration failed');
+//       throw error;
+//     }
+//   };
+
+//   const logout = () => {
+//     localStorage.clear();
+//     setToken(null);
+//     setUser(null);
+//   };
+
+//   const value = {
+//     user,
+//     token,
+//     loading,
+//     login,
+//     register,
+//     logout,
+//     isAuthenticated: !!token,
+//     isAdmin: user?.role === 'admin' || user?.role === 'super_admin',
+//   };
+
+//   return (
+//     <AuthContext.Provider value={value}>
+//       {children}
+//     </AuthContext.Provider>
+//   );
+// };

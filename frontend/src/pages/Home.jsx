@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom"; // Add this import!
 
 const slides = [
   {
     image:
-    "https://www.pinterest.com/pin/85498092902126004/",
+      "/image/png/image.png",
     title: "Sustainable Water for Every Community",
     subtitle:
       "Transforming Garissa through clean water, innovation, and community-driven solutions.",
@@ -17,12 +19,29 @@ const slides = [
   },
   {
     image:
-      "https://www.pinterest.com/pin/66428163249745652/",
+      "/image/image.png",
     title: "Health Through Clean Water",
     subtitle:
       "Reducing waterborne diseases with hygiene education and safe water access.",
   },
 ];
+
+// Animation variants
+const fadeInUp = {
+  hidden: { opacity: 0, y: 60 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.1
+    }
+  }
+};
 
 const Home = () => {
   const [current, setCurrent] = useState(0);
@@ -68,74 +87,246 @@ const Home = () => {
         ))}
       </div>
 
-      {/* HIGHLIGHTS SECTION */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <h2 className="text-4xl font-extrabold text-blue-900 text-center mb-10">
+      {/* WHAT WE DO SECTION */}
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={fadeInUp}
+        className="max-w-7xl mx-auto px-6 py-16"
+      >
+        <motion.h2 
+          initial={{ opacity: 0, y: -30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-4xl font-extrabold text-blue-900 text-center mb-10"
+        >
           What We Do
-        </h2>
+        </motion.h2>
 
-        <div className="grid md:grid-cols-3 gap-10">
-          <div className="bg-white rounded-xl shadow p-8 text-center hover:shadow-xl transition">
-            <h3 className="text-2xl font-bold text-blue-800 mb-3">Water Access</h3>
+        <motion.div 
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid md:grid-cols-3 gap-10"
+        >
+          <motion.div 
+            variants={fadeInUp}
+            whileHover={{ scale: 1.05, y: -5 }}
+            transition={{ type: "spring", stiffness: 300 }}
+            className="bg-white rounded-xl shadow p-8 text-center hover:shadow-xl transition"
+          >
+            <motion.h3 
+              initial={{ scale: 0.9 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.3 }}
+              className="text-2xl font-bold text-blue-800 mb-3"
+            >
+              Water Access
+            </motion.h3>
             <p className="text-gray-700">
               We rehabilitate boreholes, install water tanks, and expand community access to
               clean and reliable water sources.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="bg-white rounded-xl shadow p-8 text-center hover:shadow-xl transition">
-            <h3 className="text-2xl font-bold text-blue-800 mb-3">Health & Hygiene</h3>
+          <motion.div 
+            variants={fadeInUp}
+            whileHover={{ scale: 1.05, y: -5 }}
+            transition={{ type: "spring", stiffness: 300 }}
+            className="bg-white rounded-xl shadow p-8 text-center hover:shadow-xl transition"
+          >
+            <motion.h3 
+              initial={{ scale: 0.9 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3, duration: 0.3 }}
+              className="text-2xl font-bold text-blue-800 mb-3"
+            >
+              Health & Hygiene
+            </motion.h3>
             <p className="text-gray-700">
               Through hygiene campaigns and disease prevention programs, we reduce
               waterborne illnesses across Garissa.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="bg-white rounded-xl shadow p-8 text-center hover:shadow-xl transition">
-            <h3 className="text-2xl font-bold text-blue-800 mb-3">Community Empowerment</h3>
+          <motion.div 
+            variants={fadeInUp}
+            whileHover={{ scale: 1.05, y: -5 }}
+            transition={{ type: "spring", stiffness: 300 }}
+            className="bg-white rounded-xl shadow p-8 text-center hover:shadow-xl transition"
+          >
+            <motion.h3 
+              initial={{ scale: 0.9 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.3 }}
+              className="text-2xl font-bold text-blue-800 mb-3"
+            >
+              Community Empowerment
+            </motion.h3>
             <p className="text-gray-700">
               We train local leaders, youth, and women groups to manage water systems
               sustainably and transparently.
             </p>
-          </div>
-        </div>
-      </section>
+          </motion.div>
+        </motion.div>
+      </motion.section>
 
       {/* IMPACT SECTION */}
-      <section className="bg-blue-900 text-white py-16">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 text-center">
-          <div>
-            <h3 className="text-5xl font-extrabold">20+</h3>
+      <motion.section 
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+        className="bg-blue-900 text-white py-16"
+      >
+        <motion.div 
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 text-center"
+        >
+          <motion.div 
+            variants={fadeInUp}
+            whileHover={{ scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 400 }}
+          >
+            <motion.h3 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-5xl font-extrabold"
+            >
+              20+
+            </motion.h3>
             <p className="text-lg">Communities Served</p>
-          </div>
-          <div>
-            <h3 className="text-5xl font-extrabold">50+</h3>
+          </motion.div>
+          <motion.div 
+            variants={fadeInUp}
+            whileHover={{ scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 400 }}
+          >
+            <motion.h3 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="text-5xl font-extrabold"
+            >
+              50+
+            </motion.h3>
             <p className="text-lg">Water Projects Completed</p>
-          </div>
-          <div>
-            <h3 className="text-5xl font-extrabold">10,000+</h3>
+          </motion.div>
+          <motion.div 
+            variants={fadeInUp}
+            whileHover={{ scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 400 }}
+          >
+            <motion.h3 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="text-5xl font-extrabold"
+            >
+              10,000+
+            </motion.h3>
             <p className="text-lg">People Impacted</p>
-          </div>
-        </div>
-      </section>
+          </motion.div>
+        </motion.div>
+      </motion.section>
 
       {/* CALL TO ACTION */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-4xl mx-auto text-center px-6">
-          <h2 className="text-4xl font-bold text-blue-900 mb-6">
+      <motion.section 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8 }}
+        className="py-20 bg-gray-50"
+      >
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="max-w-4xl mx-auto text-center px-6"
+        >
+          <motion.h2 
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-4xl font-bold text-blue-900 mb-6"
+          >
             Join Us in Building a Water-Secure Garissa
-          </h2>
-          <p className="text-gray-700 text-lg mb-8">
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="text-gray-700 text-lg mb-8"
+          >
             Your support helps us rehabilitate boreholes, deliver clean water, and empower
             communities. Together, we can transform lives.
-          </p>
-          <button className="px-8 py-3 bg-blue-900 text-white rounded-full text-lg font-medium shadow hover:bg-blue-800 transition">
-            Support Our Mission
-          </button>
-        </div>
-      </section>
+          </motion.p>
+          {/* Fixed button with Link */}
+          <Link to="/support">
+            <motion.button 
+              whileHover={{ scale: 1.05, backgroundColor: "#1e3a8a" }}
+              whileTap={{ scale: 0.98 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="px-8 py-3 bg-blue-900 text-white rounded-full text-lg font-medium shadow hover:bg-blue-800 transition"
+            >
+              Support Our Mission
+            </motion.button>
+          </Link>
+        </motion.div>
+      </motion.section>
     </div>
   );
 };
 
 export default Home;
+
+
+
+
+
+
+
+
+
+// const slides = [
+//   {
+//     image:
+//       "/image/png/image.png",
+//     title: "Sustainable Water for Every Community",
+//     subtitle:
+//       "Transforming Garissa through clean water, innovation, and community-driven solutions.",
+//   },
+//   {
+//     image:
+//       "https://th.bing.com/th/id/OIP.ADhBTGmCWHbLkwQhvoj17gHaE8?w=281&h=187&c=7&r=0&o=7&cb=ucfimg2&dpr=1.3&pid=1.7&rm=3&ucfimg=1",
+//     title: "Empowering Local Leadership",
+//     subtitle:
+//       "Building strong water governance through training, accountability, and transparency.",
+//   },
+//   {
+//     image:
+//       "/image/image.png",
+//     title: "Health Through Clean Water",
+//     subtitle:
+//       "Reducing waterborne diseases with hygiene education and safe water access.",
+//   },
+// ];

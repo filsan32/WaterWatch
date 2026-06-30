@@ -1,50 +1,34 @@
 import { useState } from "react";
-import { forgotPassword } from "../services/authApi";
-import { FiMail } from "react-icons/fi";
+import api from "../api/api";
 
-const ForgotPassword = () => {
+export default function ForgotPassword() {
   const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const res = await forgotPassword({ email });
-      alert("Reset Token: " + res.data.resetToken);
-    } catch {
-      alert("Email not found");
-    }
+    const res = await api.post("/auth/forgot-password", { email });
+    setMessage(res.data.message);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-400 to-blue-600">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white rounded-xl shadow-lg w-96 p-8 space-y-6"
-      >
-        <h2 className="text-2xl font-bold text-center text-gray-800">
-          Forgot Password
-        </h2>
-        <p className="text-center text-gray-500 text-sm">
-          Enter your email to receive reset token
-        </p>
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <form onSubmit={handleSubmit} className="bg-white p-8 w-96 shadow">
+        <h2 className="text-xl font-bold mb-4">Forgot Password</h2>
 
-        <div className="relative">
-          <FiMail className="absolute left-3 top-3 text-gray-400" />
-          <input
-            type="email"
-            placeholder="Email"
-            className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-400 focus:outline-none"
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
+        {message && <p className="text-green-600">{message}</p>}
 
-        <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded font-semibold transition">
+        <input
+          type="email"
+          placeholder="Enter email"
+          className="w-full p-3 border mb-4"
+          onChange={(e) => setEmail(e.target.value)}
+        />
+
+        <button className="w-full bg-blue-600 text-white p-3 rounded">
           Send Reset Link
         </button>
       </form>
     </div>
   );
-};
-
-export default ForgotPassword;
+}

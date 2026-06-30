@@ -1,12 +1,19 @@
 import express from "express";
-import { signup, login, forgotPassword, resetPassword, socialLogin } from "../controllers/authController.js";
+import { register, login, getMe , forgotPassword ,verifyResetToken ,changePassword , resetPassword ,adminLogin } from "../controllers/authController.js";
+import { protect } from "../middleware/auth.js";
 
 const router = express.Router();
 
-router.post("/signup", signup);
+router.post("/register", register);
 router.post("/login", login);
+router.get("/me", getMe);
 router.post("/forgot-password", forgotPassword);
+
+router.post("/verify-reset-token", verifyResetToken);
+
+router.post("/change-password", changePassword);
 router.post("/reset-password", resetPassword);
-router.post("/social-login", socialLogin);
+router.post("/admin/login", adminLogin);
+
 
 export default router;
